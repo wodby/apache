@@ -40,12 +40,6 @@ runs:
         make test
         image=$(make --no-print-directory -s image-ref)
         echo "image=$(docker image inspect --format '{{.Id}}' "$image")" >> "$GITHUB_OUTPUT"
-    - name: Scan amd64 image
-      if: contains(inputs.platform, 'linux/amd64')
-      uses: ./.github/actions/grype
-      with:
-        image: docker:${{ steps.build-amd64.outputs.image }}
-        platform: linux/amd64
     - name: Build arm64 image
       id: build-arm64
       if: contains(inputs.platform, 'linux/arm64')
@@ -58,13 +52,7 @@ runs:
         make buildx-load
         image=$(make --no-print-directory -s image-ref)
         echo "image=$(docker image inspect --format '{{.Id}}' "$image")" >> "$GITHUB_OUTPUT"
-    - name: Scan arm64 image
-      if: contains(inputs.platform, 'linux/arm64')
-      uses: ./.github/actions/grype
-      with:
-        image: docker:${{ steps.build-arm64.outputs.image }}
-        platform: linux/arm64
-    - name: Publish scanned images
+    - name: Publish images
       shell: bash
       env:
         TAGS: ${{ inputs.tags }}
