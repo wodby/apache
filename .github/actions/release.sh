@@ -6,7 +6,7 @@ if [[ "${GITHUB_REF:-}" =~ ^refs/tags/.+-r[0-9]+$ ]]; then
 fi
 set -euo pipefail
 
-# Publish the scanned image IDs; rebuilding here would bypass the security gate.
+# Publish the built and tested image IDs instead of rebuilding them here.
 if [[ "$GITHUB_REF" != refs/heads/master && "$GITHUB_REF" != refs/tags/* ]]; then
     exit 0
 fi
